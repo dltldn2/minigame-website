@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title> Website for fun minigames 🎮</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #e0f2f1;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #00796b;
+      color: white;
+      padding: 20px 0;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 36px;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      width: 90%;
+      max-width: 800px;
+      margin: 0 auto 50px;
+    }
+
+    .game-card {
+      background-color: #004d40;
+      color: white;
+      padding: 30px 20px;
+      border-radius: 15px;
+      text-decoration: none;
+      font-size: 20px;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      background-color: #00695c;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1> Mini-Game Hub 🎮</h1>
+</header>
+
+<section class="game-grid">
+  <a href="memory.html" class="game-card">Memory Game 🧠</a>
+  <a href="rock-paper-scissors.html" class="game-card">Rock Paper Scissors ✂️</a>
+  <a href="snake.html" class="game-card">Snake 🐍</a>
+  <a href="whack-a-mole.html" class="game-card">Whack-a-Mole 🐹</a>
+</section>
+<p>
+  <a href="index.html" style="
+    display: inline-block;
+    margin-top: 30px;
+    padding: 10px 20px;
+    background-color: #00796b;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: background-color 0.2s;
+  " 
+  onmouseover="this.style.backgroundColor='#004d40'" 
+  onmouseout="this.style.backgroundColor='#00796b'">
+    ← Back to Hub
+  </a>
+</p>
+
+</body>
+</html>

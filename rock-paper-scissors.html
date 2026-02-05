@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rock Paper Scissors ✂️</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Game-specific styles */
+    #rps-game {
+      margin-top: 50px;
+    }
+
+    .rps-button {
+      padding: 15px 25px;
+      font-size: 24px;
+      margin: 10px;
+      cursor: pointer;
+      border-radius: 10px;
+      background-color: #00796b;
+      color: white;
+      border: none;
+    }
+
+    #rps-result {
+      margin-top: 30px;
+      font-size: 24px;
+      color: #004d40;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Rock Paper Scissors ✂️</h1>
+
+<div id="rps-game">
+  <button class="rps-button" onclick="playRPS('rock')">Rock 🪨</button>
+  <button class="rps-button" onclick="playRPS('paper')">Paper 📄</button>
+  <button class="rps-button" onclick="playRPS('scissors')">Scissors ✂️</button>
+
+  <p id="rps-result">Make your choice!</p>
+  <p id="rps-countdown" style="font-size:24px; margin-top:20px;"></p>
+
+
+  <div style="margin-top:20px;">
+    <div style="display:inline-block; text-align:center; margin-right:50px;">
+      <p>You picked:</p>
+      <img id="player-choice-img" src="" alt="" style="width:100px; display:none;">
+    </div>
+
+    <div style="display:inline-block; text-align:center;">
+      <p>Computer picked:</p>
+      <img id="computer-choice-img" src="" alt="" style="width:100px; display:none;">
+    </div>
+  </div>
+</div>
+
+<script>
+function playRPS(playerChoice) {
+  const choices = ['rock', 'paper', 'scissors'];
+  const computerChoice = choices[Math.floor(Math.random() * 3)];
+
+  // Show player image immediately
+  const playerImg = document.getElementById('player-choice-img');
+  playerImg.src = 'player-' + playerChoice + '.png';
+  playerImg.alt = playerChoice;
+  playerImg.style.display = 'inline-block';
+
+  // Hide computer image until countdown finishes
+  const computerImg = document.getElementById('computer-choice-img');
+  computerImg.style.display = 'none';
+
+  // Reset result and countdown
+  const resultText = document.getElementById('rps-result');
+  resultText.textContent = "";
+  const countdown = document.getElementById('rps-countdown');
+  countdown.textContent = "1...";
+  
+  // Countdown 1-2-3
+  setTimeout(() => { countdown.textContent = "2..."; }, 500);
+  setTimeout(() => { countdown.textContent = "3..."; }, 1000);
+  setTimeout(() => {
+    countdown.textContent = ""; // hide countdown
+    computerImg.src = computerChoice + '.png';
+    computerImg.alt = computerChoice;
+    computerImg.style.display = 'inline-block';
+
+    // Determine result
+    let result = '';
+    if (playerChoice === computerChoice) {
+      result = "It's a tie!";
+    } else if (
+      (playerChoice === 'rock' && computerChoice === 'scissors') ||
+      (playerChoice === 'paper' && computerChoice === 'rock') ||
+      (playerChoice === 'scissors' && computerChoice === 'paper')
+    ) {
+      result = `You win! ${playerChoice} beats ${computerChoice}`;
+    } else {
+      result = `You lose! ${computerChoice} beats ${playerChoice}`;
+    }
+    resultText.textContent = result;
+
+  }, 1500); // reveal computer choice after 1.5s
+}
+</script>
+<a href="index.html" class="back-button">← Back to Hub</a>
+
+</body>
+</html>
